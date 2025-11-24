@@ -1,0 +1,574 @@
+/* ==================== متغيرات الألوان ==================== */
+:root {
+  --primary-blue: #1e3a8a;
+  --light-blue: #3b82f6;
+  --white: #ffffff;
+  --gray: #9ca3af;
+  --light-gray: #f3f4f6;
+  --dark-gray: #6b7280;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+}
+
+/* ==================== إعدادات عامة ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--light-gray);
+  color: var(--dark-gray);
+  line-height: 1.6;
+  direction: rtl;
+}
+
+/* ==================== الحاوية الرئيسية ==================== */
+.app-container {
+  min-height: 100vh;
+  background: var(--light-gray);
+}
+
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  direction: rtl;
+}
+
+/* ==================== الصفحات ==================== */
+.page {
+  display: none;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== الصفحة الترحيبية ==================== */
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  direction: rtl;
+}
+
+.welcome-header {
+  margin-bottom: 40px;
+}
+
+.welcome-header h1 {
+  font-size: 3em;
+  color: var(--primary-blue);
+  margin-bottom: 10px;
+}
+
+.welcome-header p {
+  font-size: 1.2em;
+  color: var(--gray);
+}
+
+.welcome-content {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  direction: rtl;
+}
+
+.welcome-content p {
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  color: var(--dark-gray);
+}
+
+/* ==================== الرؤوس ==================== */
+.header {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+  color: var(--white);
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  text-align: right;
+  direction: rtl;
+}
+
+.header h1 {
+  font-size: 2.5em;
+  margin: 0;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  direction: rtl;
+}
+
+.page-header h2 {
+  color: var(--primary-blue);
+  font-size: 2em;
+}
+
+/* ==================== الأزرار ==================== */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  direction: rtl;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+  background: var(--light-blue);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--primary-blue);
+}
+
+.btn-success {
+  background: var(--success);
+  color: var(--white);
+}
+
+.btn-success:hover {
+  background: #059669;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+.btn-secondary {
+  background: var(--gray);
+  color: var(--white);
+}
+
+.btn-secondary:hover {
+  background: var(--dark-gray);
+}
+
+.btn-large {
+  padding: 20px 30px;
+  font-size: 1.2em;
+  width: 100%;
+}
+
+.btn-small {
+  padding: 5px 10px;
+  font-size: 0.9em;
+}
+
+.back-btn {
+  padding: 10px 20px;
+}
+
+.btn-icon {
+  margin-left: 10px;
+  font-size: 1.5em;
+}
+
+/* ==================== شبكة الأزرار ==================== */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.buttons-grid .btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 150px;
+  font-size: 1.1em;
+}
+
+/* ==================== النماذج ==================== */
+.form-container {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  direction: rtl;
+}
+
+.form-container h3 {
+  color: var(--primary-blue);
+  margin-bottom: 20px;
+  font-size: 1.3em;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+  direction: rtl;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  color: var(--dark-gray);
+  font-weight: 600;
+  text-align: right;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px;
+  border: 2px solid var(--light-gray);
+  border-radius: 8px;
+  font-size: 1em;
+  transition: border-color 0.3s ease;
+  direction: rtl;
+  text-align: right;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--light-blue);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  direction: rtl;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  cursor: pointer;
+  direction: rtl;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* ==================== الجداول ==================== */
+.table-container {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+  direction: rtl;
+}
+
+.table-container h3 {
+  color: var(--primary-blue);
+  margin-bottom: 20px;
+  font-size: 1.3em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  direction: rtl;
+}
+
+table thead {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 100%);
+  color: var(--white);
+}
+
+table th {
+  padding: 15px;
+  text-align: right;
+  font-weight: 600;
+  border-bottom: 2px solid var(--light-blue);
+}
+
+table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--light-gray);
+  text-align: right;
+}
+
+table tbody tr:hover {
+  background: var(--light-gray);
+  transition: background 0.2s ease;
+}
+
+table tbody tr:nth-child(even) {
+  background: rgba(243, 244, 246, 0.5);
+}
+
+/* ==================== الملخصات ==================== */
+.summary-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--light-gray);
+  direction: rtl;
+  justify-content: flex-end;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  color: var(--gray);
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  direction: rtl;
+}
+
+.tab-btn.active {
+  color: var(--primary-blue);
+  border-bottom-color: var(--primary-blue);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.summary-section {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  direction: rtl;
+}
+
+.summary-section h3 {
+  color: var(--primary-blue);
+  margin-bottom: 20px;
+  font-size: 1.3em;
+  text-align: right;
+}
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  direction: rtl;
+}
+
+.summary-item {
+  background: var(--light-gray);
+  padding: 20px;
+  border-radius: 10px;
+  border-right: 4px solid var(--light-blue);
+  text-align: right;
+  direction: rtl;
+}
+
+.summary-item h4 {
+  color: var(--gray);
+  margin-bottom: 10px;
+  font-size: 0.95em;
+  text-align: right;
+}
+
+.summary-item .value {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: var(--primary-blue);
+  text-align: right;
+}
+
+/* ==================== الإعدادات ==================== */
+.settings-container {
+  direction: rtl;
+}
+
+.setting-item {
+  background: var(--white);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  direction: rtl;
+}
+
+.setting-item h3 {
+  color: var(--primary-blue);
+  margin-bottom: 20px;
+  font-size: 1.2em;
+  text-align: right;
+}
+
+.setting-item p {
+  color: var(--gray);
+  margin-bottom: 15px;
+  text-align: right;
+}
+
+/* ==================== التنبيهات ==================== */
+.alert {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  text-align: right;
+  direction: rtl;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.alert-success {
+  background: #d1fae5;
+  color: #065f46;
+  border-right: 4px solid var(--success);
+}
+
+.alert-error {
+  background: #fee2e2;
+  color: #7f1d1d;
+  border-right: 4px solid var(--danger);
+}
+
+.alert-warning {
+  background: #fef3c7;
+  color: #78350f;
+  border-right: 4px solid var(--warning);
+}
+
+/* ==================== الاستجابة للجوال ==================== */
+@media (max-width: 768px) {
+  .main-container {
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 1.8em;
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .buttons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-row {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    font-size: 0.9em;
+  }
+
+  table th,
+  table td {
+    padding: 10px;
+  }
+
+  .btn-large {
+    padding: 15px 20px;
+    font-size: 1em;
+  }
+
+  .welcome-header h1 {
+    font-size: 2em;
+  }
+
+  .summary-tabs {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==================== الطباعة ==================== */
+@media print {
+  body {
+    background: var(--white);
+  }
+
+  .btn,
+  .back-btn {
+    display: none;
+  }
+
+  .page {
+    display: block !important;
+    page-break-after: always;
+  }
+}

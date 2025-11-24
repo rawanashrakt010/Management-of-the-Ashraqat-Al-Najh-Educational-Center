@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام مركز إشراقة النجاح</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- الصفحة الترحيبية -->
+    <div id="welcomePage" class="page active">
+      <div class="welcome-container">
+        <div class="welcome-header">
+          <h1>نظام مركز إشراقة النجاح</h1>
+          <p>نظام إدارة متكامل للمراكز التعليمية</p>
+        </div>
+        <div class="welcome-content">
+          <p>مرحباً بك في نظام إدارة المركز التعليمي</p>
+          <p>يمكنك من خلال هذا النظام إدارة المدرسين والطلاب والإيرادات بسهولة</p>
+          <button id="goToMain" class="btn btn-primary" style="width: 200px; padding: 15px; font-size: 1.1em;">
+            انتقل إلى الصفحة الرئيسية
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="mainPage" class="page">
+      <div class="main-container">
+        <div class="header">
+          <h1 id="centerName">نظام مركز إشراقة النجاح</h1>
+        </div>
+        
+        <div class="buttons-grid">
+          <button id="teachersBtn" class="btn btn-primary btn-large">
+            <span class="btn-icon">👨‍🏫</span>
+            جدول المدرسين
+          </button>
+          <button id="studentsBtn" class="btn btn-primary btn-large">
+            <span class="btn-icon">👨‍🎓</span>
+            إضافة الطلاب
+          </button>
+          <button id="summaryBtn" class="btn btn-primary btn-large">
+            <span class="btn-icon">📊</span>
+            الملخصات
+          </button>
+          <button id="settingsBtn" class="btn btn-primary btn-large">
+            <span class="btn-icon">⚙️</span>
+            الإعدادات
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة المدرسين -->
+    <div id="teachersPage" class="page">
+      <div class="main-container">
+        <div class="page-header">
+          <h2>جدول المدرسين</h2>
+          <button class="back-btn btn btn-secondary">رجوع</button>
+        </div>
+
+        <div class="form-container">
+          <h3>إضافة مدرس جديد</h3>
+          <form id="addTeacherForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="teacherName">اسم المدرس</label>
+                <input type="text" id="teacherName" required>
+              </div>
+              <div class="form-group">
+                <label for="teacherPhone">رقم الهاتف</label>
+                <input type="tel" id="teacherPhone" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>أيام العمل</label>
+                <div class="checkbox-group">
+                  <label><input type="checkbox" name="days" value="السبت"> السبت</label>
+                  <label><input type="checkbox" name="days" value="الأحد"> الأحد</label>
+                  <label><input type="checkbox" name="days" value="الاثنين"> الاثنين</label>
+                  <label><input type="checkbox" name="days" value="الثلاثاء"> الثلاثاء</label>
+                  <label><input type="checkbox" name="days" value="الأربعاء"> الأربعاء</label>
+                  <label><input type="checkbox" name="days" value="الخميس"> الخميس</label>
+                  <label><input type="checkbox" name="days" value="الجمعة"> الجمعة</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="teacherTime">الوقت</label>
+                <input type="time" id="teacherTime" required>
+              </div>
+              <div class="form-group">
+                <label for="teacherAmount">سعر الحصة</label>
+                <input type="number" id="teacherAmount" min="0" step="0.01" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success" style="width: 100%; padding: 12px;">
+              إضافة المدرس
+            </button>
+          </form>
+        </div>
+
+        <div class="table-container">
+          <h3>قائمة المدرسين</h3>
+          <div id="teachersTableContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة الطلاب -->
+    <div id="studentsPage" class="page">
+      <div class="main-container">
+        <div class="page-header">
+          <h2>إضافة الطلاب</h2>
+          <button class="back-btn btn btn-secondary">رجوع</button>
+        </div>
+
+        <div class="form-container">
+          <h3>إضافة طالب جديد</h3>
+          <form id="addStudentForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentTeacher">المدرس</label>
+                <select id="studentTeacher" required>
+                  <option value="">اختر المدرس</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="studentName">اسم الطالب</label>
+                <input type="text" id="studentName" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentAmount">المبلغ</label>
+                <input type="number" id="studentAmount" min="0" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label for="studentCenterShare">نسبة السنتر</label>
+                <input type="number" id="studentCenterShare" min="0" step="0.01" required>
+              </div>
+              <div class="form-group">
+                <label for="studentStatus">الحالة</label>
+                <select id="studentStatus" required>
+                  <option value="paid">مدفوع</option>
+                  <option value="pending">متابعة</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-success" style="width: 100%; padding: 12px;">
+              إضافة الطالب
+            </button>
+          </form>
+        </div>
+
+        <div class="table-container">
+          <h3>الطلاب المضافون اليوم</h3>
+          <div id="todayStudentsContainer"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+          <button id="endDayBtn" class="btn btn-success btn-large">
+            إنهاء دفتر اليوم
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة الملخصات -->
+    <div id="summaryPage" class="page">
+      <div class="main-container">
+        <div class="page-header">
+          <h2>الملخصات</h2>
+          <button class="back-btn btn btn-secondary">رجوع</button>
+        </div>
+
+        <div class="summary-tabs">
+          <button class="tab-btn active" data-tab="daily">ملخص اليوم</button>
+          <button class="tab-btn" data-tab="weekly">ملخص الأسبوع</button>
+          <button class="tab-btn" data-tab="monthly">ملخص الشهر</button>
+        </div>
+
+        <div id="dailyTab" class="tab-content active">
+          <div id="dailySummaryContainer"></div>
+        </div>
+
+        <div id="weeklyTab" class="tab-content">
+          <div id="weeklySummaryContainer"></div>
+        </div>
+
+        <div id="monthlyTab" class="tab-content">
+          <div id="monthlySummaryContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- صفحة الإعدادات -->
+    <div id="settingsPage" class="page">
+      <div class="main-container">
+        <div class="page-header">
+          <h2>الإعدادات</h2>
+          <button class="back-btn btn btn-secondary">رجوع</button>
+        </div>
+
+        <div class="settings-container">
+          <div class="setting-item">
+            <h3>معلومات المركز</h3>
+            <div class="form-group">
+              <label for="centerName">اسم المركز</label>
+              <input type="text" id="centerNameInput" placeholder="أدخل اسم المركز">
+            </div>
+            <button class="btn btn-success" onclick="ui.saveCenterName()">حفظ</button>
+          </div>
+
+          <div class="setting-item">
+            <h3>بيانات المدير العام</h3>
+            <div class="form-group">
+              <label for="adminPhone">رقم هاتف المدير العام</label>
+              <input type="tel" id="adminPhone">
+            </div>
+            <button class="btn btn-success" onclick="ui.saveAdminPhone()">حفظ</button>
+          </div>
+
+          <div class="setting-item">
+            <h3>بيانات المدير الإداري</h3>
+            <div class="form-group">
+              <label for="adminPhone2">رقم هاتف المدير الإداري</label>
+              <input type="tel" id="adminPhone2">
+            </div>
+            <button class="btn btn-success" onclick="ui.saveAdminPhone2()">حفظ</button>
+          </div>
+
+          <div class="setting-item">
+            <h3>حذف البيانات</h3>
+            <p style="color: var(--gray); margin-bottom: 10px;">تحذير: هذا الإجراء لا يمكن التراجع عنه</p>
+            <button class="btn btn-danger" onclick="ui.clearAllData()">حذف جميع البيانات</button>
+          </div>
+
+          <div class="setting-item">
+            <h3>معلومات النظام</h3>
+            <p><strong>الإصدار:</strong> 3.0</p>
+            <p><strong>التاريخ:</strong> نوفمبر 2025</p>
+            <p><strong>النظام:</strong> نظام مركز إشراقة النجاح</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
